@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Serviços e Valores - Leh Nail Designer</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" href="icone.png">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: #cfdcf7;
+      color: #0a0a23;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background-color: #1a2955;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 20px;
+      color: white;
+    }
+
+    header img {
+      border-radius: 50%;
+      width: 55px;
+      height: 55px;
+    }
+
+    nav {
+      display: flex;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: white;
+      font-weight: 600;
+      padding: 0.5rem 1rem;
+      border-radius: 30px;
+      transition: background-color 0.3s ease;
+      margin: 0 3px;
+    }
+
+    nav a:hover, nav a.ativo {
+      background-color: #f4f6ff;
+      color: #0d1b3d;
+    }
+
+    main, section {
+      text-align: center;
+      padding: 30px 10px;
+      flex: 1;
+    }
+
+    h2 {
+      background-color: #2e3d77;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 10px;
+      display: inline-block;
+      margin-bottom: 30px;
+      font-size: 1.3rem;
+    }
+
+    .servicos-grid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .servico-card {
+      background-color: #0a143b;
+      width: 80%;
+      max-width: 350px;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .servico-card:hover {
+      transform: scale(1.03);
+    }
+
+    .servico-card p {
+      flex: 1;
+      color: white;
+      font-weight: 600;
+      font-size: 1.1rem;
+      text-align: center;
+      padding: 15px;
+    }
+
+    .btn {
+      background-color: #0a143b;
+      color: white;
+      border: none;
+      padding: 12px 40px;
+      border-radius: 20px;
+      margin-top: 30px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #2e3d77;
+    }
+
+    #adicionais-info {
+      background-color: #e9edfc;
+      border-radius: 12px;
+      padding: 15px;
+      margin: 20px auto;
+      width: 80%;
+      max-width: 400px;
+      display: none;
+      text-align: left;
+    }
+
+    #adicionais-info p {
+      margin: 10px 0;
+      font-weight: 500;
+    }
+
+    #adicionais-info span {
+      float: right;
+      font-weight: bold;
+      color: #1a2955;
+    }
+
+    .card-aplicacao {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #e9edfc;
+      border-radius: 12px;
+      padding: 10px 20px;
+      margin: 15px auto;
+      width: 80%;
+      max-width: 450px;
+    }
+
+    section img {
+      width: 90px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .valor {
+      font-weight: bold;
+      color: #1a2955;
+    }
+
+    /* FOOTER ATUALIZADO */
+    footer {
+      background-color: #1a2955;
+      color: white;
+      padding: 1.5rem 1rem;
+      margin-top: auto;
+    }
+
+    .footer-content {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-logo img {
+      height: 70px;
+      width: 70px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .footer-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      text-align: right;
+    }
+
+    .footer-info p {
+      margin: 0;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      justify-content: flex-end;
+    }
+
+    .footer-map iframe {
+      width: 150px;
+      height: 100px;
+      border: 0;
+      border-radius: 6px;
+    }
+
+    /* RESPONSIVO */
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 15px 20px;
+      }
+      
+      nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+      }
+      
+      nav a {
+        margin: 5px;
+        font-size: 0.9rem;
+        padding: 8px 12px;
+      }
+
+      .servico-card, .card-aplicacao {
+        width: 92%;
+        max-width: 420px;
+      }
+
+      .card-aplicacao img {
+        width: 80px;
+        height: 60px;
+      }
+
+      #adicionais-info {
+        width: 92%;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+      }
+      
+      .footer-right {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      
+      .footer-info {
+        text-align: center;
+      }
+      
+      .footer-info p {
+        justify-content: center;
+      }
+      
+      .footer-map iframe {
+        width: 250px;
+        height: 120px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header img {
+        width: 50px;
+        height: 50px;
+      }
+      
+      .btn {
+        padding: 10px 24px;
+      }
+      
+      footer {
+        padding: 1rem;
+      }
+    }
+
+    /* Telas individuais */
+    section {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo">
+      <img src="logo-removebg-preview.png" alt="Logo Leh Nail Designer">
+    </div>
+    <nav>
+      <a href="inicio.html">Início</a>
+      <a class="ativo" href="servicosevalores.html">Serviços e valores</a>
+      <a href="agendamento.html">Agendamento</a>
+      <a href="sobrenos.html">Sobre nós</a>
+    </nav>
+  </header>
+
+  <!-- TELA PRINCIPAL -->
+  <main id="tela-servicos">
+    <h2>💅 Serviços e Valores</h2>
+
+    <div class="servicos-grid">
+      <div class="servico-card" id="btn-aplicacao"><p>Aplicação</p></div>
+      <div class="servico-card" id="btn-manutencao"><p>Manutenção</p></div>
+      <div class="servico-card" id="btn-pe-mao"><p>Pé e mão simples</p></div>
+      <div class="servico-card" id="btn-combos"><p>Combos</p></div>
+    </div>
+
+    <button id="btn-adicionais" class="btn">Adicionais</button>
+
+    <div id="adicionais-info">
+      <p>Dois pares encapsulada <span>+ R$10,00</span></p>
+      <p>Baby boomer em todas as unhas <span>+ R$15,00</span></p>
+      <p>Pares de art 3D (Laços inclusos) <span>+ R$7,00</span></p>
+    </div>
+  </main>
+
+  <!-- APLICAÇÃO -->
+  <section id="aplicacao">
+    <h2>Aplicação</h2>
+
+    <div class="card-aplicacao"><img src="gel-na-tips.jpeg"><p>Gel na Tips <span class="valor">R$ 80,00</span></p></div>
+    <div class="card-aplicacao"><img src="banho-de-gel.jpeg"><p>Banho de Gel <span class="valor">R$ 65,00</span></p></div>
+    <div class="card-aplicacao"><img src="blindagem.jpeg"><p>Blindagem <span class="valor">R$ 50,00</span></p></div>
+    <div class="card-aplicacao"><img src="postiça-realista.jpeg"><p>Postiça Realista <span class="valor">R$ 55,00</span></p></div>
+
+    <button class="btn voltar">Voltar</button>
+  </section>
+
+  <!-- MANUTENÇÃO -->
+  <section id="manutencao">
+    <h2>Manutenção</h2>
+
+    <div class="card-aplicacao"><img src="gel-na-tips.jpeg"><p>Gel na Tips <span class="valor">R$ 70,00</span></p></div>
+    <div class="card-aplicacao"><img src="banho-de-gel.jpeg"><p>Banho de Gel <span class="valor">R$ 55,00</span></p></div>
+    <div class="card-aplicacao"><img src="reposição.jpeg"><p>Reposição <span class="valor">R$ 5,00</span></p></div>
+
+    <button class="btn voltar">Voltar</button>
+  </section>
+
+  <!-- PÉ E MÃO SIMPLES -->
+  <section id="pe-mao">
+    <h2>Pé e Mão Simples</h2>
+
+    <div class="card-aplicacao"><img src="pe.jpeg"><p>Pé <span class="valor">R$ 25,00</span></p></div>
+    <div class="card-aplicacao"><img src="mao.jpeg"><p>Mão <span class="valor">R$ 20,00</span></p></div>
+
+    <button class="btn voltar">Voltar</button>
+  </section>
+
+  <!-- COMBOS -->
+  <section id="combos">
+    <h2>Combos</h2>
+
+    <div class="card-aplicacao"><p>Pé + Mão Simples <span class="valor">R$ 40,00</span></p></div>
+    <div class="card-aplicacao"><p>Pé + Gel na Tip <span class="valor">R$ 100,00</span></p></div>
+    <div class="card-aplicacao"><p>Pé + Banho de Gel <span class="valor">R$ 90,00</span></p></div>
+    <div class="card-aplicacao"><p>Pé + Blindagem <span class="valor">R$ 75,00</span></p></div>
+    <div class="card-aplicacao"><p>Pé + Postiça Realista <span class="valor">R$ 80,00</span></p></div>
+
+    <button class="btn voltar">Voltar</button>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-logo">
+        <img src="logo-removebg-preview.png" alt="Logo Leh Nail Designer">
+      </div>
+
+      <div class="footer-right">
+        <div class="footer-info">
+          <p><i class="fa-solid fa-phone"></i> (84) 99414-4853</p>
+          <p><i class="fa-brands fa-instagram"></i> lehh.nails</p>
+          <p><i class="fas fa-map-marker-alt"></i> R. das Prímulas, Nº 27 - Redinha</p>
+        </div>
+        
+        <div class="footer-map">
+          <iframe src="https://www.google.com/maps/embed?pb=!4v1762994002470!6m8!1m7!1sjOzmKZu23bp4xT24tB3UWg!2m2!1d-5.75190800151175!2d-35.2284091417689!3f355.40723!4f0!5f0.7820865974627469" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mostrar/ocultar adicionais
+    document.getElementById('btn-adicionais').addEventListener('click', () => {
+      const info = document.getElementById('adicionais-info');
+      info.style.display = info.style.display === 'block' ? 'none' : 'block';
+    });
+
+    // Telas
+    const telas = {
+      servicos: document.getElementById('tela-servicos'),
+      aplicacao: document.getElementById('aplicacao'),
+      manutencao: document.getElementById('manutencao'),
+      pemaosimples: document.getElementById('pe-mao'),
+      combos: document.getElementById('combos')
+    };
+
+    function mostrarTela(telaId) {
+      for (const key in telas) telas[key].style.display = 'none';
+      telas[telaId].style.display = 'block';
+      window.scrollTo(0, 0);
+    }
+
+    // Botões
+    document.getElementById('btn-aplicacao').addEventListener('click', () => mostrarTela('aplicacao'));
+    document.getElementById('btn-manutencao').addEventListener('click', () => mostrarTela('manutencao'));
+    document.getElementById('btn-pe-mao').addEventListener('click', () => mostrarTela('pemaosimples'));
+    document.getElementById('btn-combos').addEventListener('click', () => mostrarTela('combos'));
+
+    document.querySelectorAll('.voltar').forEach(btn => {
+      btn.addEventListener('click', () => mostrarTela('servicos'));
+    });
+  </script>
+</body>
+</html>

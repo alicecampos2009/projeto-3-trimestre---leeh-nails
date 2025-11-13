@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Leh Nail Designer</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" href="icone.png">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background-color: #f4f6ff;
+      color: #0d1b3d;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background-color: #1a2955;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.8rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo img {
+      height: 70px;
+    }
+
+    nav {
+      display: flex;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: white;
+      font-weight: 600;
+      padding: 0.5rem 1rem;
+      border-radius: 30px;
+      transition: background-color 0.3s ease;
+      margin: 0 3px;
+    }
+
+    nav a:hover, nav a.ativo {
+      background-color: #f4f6ff;
+      color: #0d1b3d;
+    }
+
+    .banner-container {
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .banner-carrossel {
+      width: 100%;
+      height: 70vh;
+      max-height: 500px;
+      min-height: 100px;
+      position: relative;
+    }
+
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+
+    .slide.active {
+      opacity: 1;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .carrossel-indicadores {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      z-index: 10;
+    }
+
+    .indicador {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .indicador.active {
+      background-color: white;
+    }
+
+    .carrossel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(255, 255, 255, 0.3);
+      border: none;
+      color: white;
+      font-size: 24px;
+      padding: 10px 15px;
+      cursor: pointer;
+      z-index: 10;
+      transition: background-color 0.3s;
+    }
+
+    .carrossel-btn:hover {
+      background-color: rgba(255, 255, 255, 0.5);
+    }
+
+    .carrossel-btn.prev {
+      left: 20px;
+    }
+
+    .carrossel-btn.next {
+      right: 20px;
+    }
+
+    .cards {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      background-color: #d7e0f9;
+      padding: 3rem 0;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background-color: #0d1b3d;
+      color: white;
+      text-align: center;
+      padding: 2rem;
+      border-radius: 15px;
+      width: 220px;
+      transition: 0.3s;
+      cursor: default;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      background-color: #2d3e6f;
+    }
+
+    .card .icon {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    /* FOOTER NO CANTO DIREITO */
+    footer {
+      background-color: #1a2955;
+      color: white;
+      padding: 1.5rem 1rem;
+      margin-top: auto;
+    }
+
+    .footer-content {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-logo img {
+      height: 70px;
+      width: 70px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .footer-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      text-align: right;
+    }
+
+    .footer-info p {
+      margin: 0;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      justify-content: flex-end;
+    }
+
+    .footer-map iframe {
+      width: 150px;
+      height: 100px;
+      border: 0;
+      border-radius: 6px;
+    }
+
+    @media (max-width: 768px) {
+      .banner-carrossel {
+        height: 50vh;
+        max-height: 400px;
+      }
+      
+      header {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 15px 20px;
+      }
+      
+      nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+      }
+      
+      nav a {
+        margin: 5px;
+        font-size: 0.9rem;
+        padding: 8px 12px;
+      }
+
+      .carrossel-btn {
+        font-size: 18px;
+        padding: 8px 12px;
+      }
+      
+      .footer-content {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+      }
+      
+      .footer-right {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      
+      .footer-info {
+        text-align: center;
+      }
+      
+      .footer-info p {
+        justify-content: center;
+      }
+      
+      .footer-map iframe {
+        width: 250px;
+        height: 120px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .banner-carrossel {
+        height: 40vh;
+        max-height: 300px;
+      }
+      
+      .logo img {
+        height: 50px;
+      }
+      
+      .cards {
+        padding: 2rem 1rem;
+        gap: 1rem;
+      }
+      
+      .card {
+        width: 90%;
+        max-width: 300px;
+      }
+      
+      footer {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="logo-removebg-preview.png" alt="Logo Leh Nail Designer">
+    </div>
+    <nav>
+      <a href="inicio.html" class="ativo">Início</a> 
+      <a href="servicosevalores.html">Serviços e valores</a>
+      <a href="agendamento.html">Agendamento</a>
+      <a href="sobrenos.html">Sobre nós</a>
+    </nav>
+  </header>
+
+  <div class="banner-container">
+    <div class="banner-carrossel">
+      <div class="slide active">
+        <img src="imagem 1 banner.png" alt="Design de unhas 1">
+      </div>
+      <div class="slide">
+        <img src="imagem 2 banner.png" alt="Design de unhas 2">
+      </div>
+      <div class="slide">
+        <img src="imagem 3 banner.png" alt="Design de unhas 3">
+      </div>
+      <div class="slide">
+        <img src="imagem 4 banner.png" alt="Design de unhas 4">
+      </div>
+
+      <button class="carrossel-btn prev">❮</button>
+      <button class="carrossel-btn next">❯</button>
+
+      <div class="carrossel-indicadores">
+        <div class="indicador active" data-slide="0"></div>
+        <div class="indicador" data-slide="1"></div>
+        <div class="indicador" data-slide="2"></div>
+        <div class="indicador" data-slide="3"></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="cards">
+    <div class="card">
+      <span class="icon">💅</span>
+      <h3>Nail Designer</h3>
+    </div>
+    <div class="card">
+      <span class="icon">💎</span>
+      <h3>Evolução dos trabalhos</h3>
+    </div>
+    <div class="card">
+      <span class="icon">🔥</span>
+      <h3>Tendências</h3>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-logo">
+        <img src="logo-removebg-preview.png" alt="Logo Leh Nail Designer">
+      </div>
+
+      <div class="footer-right">
+        <div class="footer-info">
+          <p><i class="fa-solid fa-phone"></i> (84) 99414-4853</p>
+          <p><i class="fa-brands fa-instagram"></i> lehh.nails</p>
+          <p><i class="fas fa-map-marker-alt"></i> R. das Prímulas, Nº 27 - Redinha</p>
+        </div>
+        
+        <div class="footer-map">
+          <iframe src="https://www.google.com/maps/embed?pb=!4v1762994002470!6m8!1m7!1sjOzmKZu23bp4xT24tB3UWg!2m2!1d-5.75190800151175!2d-35.2284091417689!3f355.40723!4f0!5f0.7820865974627469" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      let currentSlide = 0;
+      const slides = document.querySelectorAll('.slide');
+      const indicators = document.querySelectorAll('.indicador');
+      const totalSlides = slides.length;
+      
+      let slideInterval = setInterval(nextSlide, 5000);
+
+      function showSlide(n) {
+        slides.forEach(slide => slide.classList.remove('active'));
+        indicators.forEach(indicator => indicator.classList.remove('active'));
+        currentSlide = (n + totalSlides) % totalSlides;
+        slides[currentSlide].classList.add('active');
+        indicators[currentSlide].classList.add('active');
+      }
+
+      function nextSlide() { showSlide(currentSlide + 1); }
+      function prevSlide() { showSlide(currentSlide - 1); }
+
+      document.querySelector('.carrossel-btn.next').addEventListener('click', () => {
+        clearInterval(slideInterval);
+        nextSlide();
+        slideInterval = setInterval(nextSlide, 5000);
+      });
+
+      document.querySelector('.carrossel-btn.prev').addEventListener('click', () => {
+        clearInterval(slideInterval);
+        prevSlide();
+        slideInterval = setInterval(nextSlide, 5000);
+      });
+
+      indicators.forEach((indicator, index) => {
+        indicator.addEventListener('click', () => {
+          clearInterval(slideInterval);
+          showSlide(index);
+          slideInterval = setInterval(nextSlide, 5000);
+        });
+      });
+
+      const carrossel = document.querySelector('.banner-carrossel');
+      carrossel.addEventListener('mouseenter', () => clearInterval(slideInterval));
+      carrossel.addEventListener('mouseleave', () => slideInterval = setInterval(nextSlide, 5000));
+    });
+  </script>
+</body>
+</html>
